@@ -82,13 +82,8 @@ section{scroll-margin-top:72px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
 .steps li::before{content:counter(s);font:700 1.5rem/1.2 var(--serif);color:var(--blue)}
 .steps p{color:var(--muted)}
-.donate{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;margin-top:32px;align-items:start}
-.reqs{display:block}
-.req{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid #d6dde1}
-.req dt{color:var(--muted);font-size:.93rem;padding-top:2px}
-.req dd{display:flex;gap:12px;align-items:baseline;justify-content:space-between;font-size:1rem;font-weight:500;word-break:break-word}
-.copy{flex:none;background:none;border:0;color:var(--blue);font:500 .85rem var(--sans);cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
-.qr-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}
+.donate{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center}
+.qr-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px;justify-self:end;width:100%;max-width:320px}
 .qr{margin:14px 0;min-height:120px;display:grid;place-items:center;text-align:center}
 .qr svg{width:220px;height:220px}
 .small{font-size:.9rem;margin-top:10px}
@@ -176,7 +171,6 @@ dialog::backdrop{background:rgba(20,30,40,.5)}
 }
 @media (max-width:600px){
   section{padding:60px 0}
-  .req{grid-template-columns:1fr;gap:2px}
   .hero{padding:24px 0 60px}
   .needs thead{display:none}
   .needs tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -283,31 +277,14 @@ dialog::backdrop{background:rgba(20,30,40,.5)}
 </section>
 
 <section class="alt" id="donate">
-  <div class="wrap">
-    <h2>Пожертвовать деньги</h2>
-    <p class="muted" style="max-width:62ch">Мы принимаем пожертвования только безналичным переводом на счёт учреждения. Наличные сотрудники не берут. Каждый рубль идёт на нужды ребят, отчёты публикуем раз в квартал.</p>
-    <div class="donate">
-      <div>
-        <h3>Реквизиты для перевода</h3>
-        <dl class="reqs">
-          <div class="req"><dt>Получатель</dt><dd><span data-k="donRecipient">[Полное наименование получателя]</span><button type="button" class="copy" data-copy="donRecipient">Скопировать</button></dd></div>
-          <div class="req"><dt>ИНН</dt><dd><span data-k="donInn">[0000000000]</span><button type="button" class="copy" data-copy="donInn">Скопировать</button></dd></div>
-          <div class="req"><dt>КПП</dt><dd><span data-k="donKpp">[000000000]</span><button type="button" class="copy" data-copy="donKpp">Скопировать</button></dd></div>
-          <div class="req"><dt>Расчётный счёт</dt><dd><span data-k="donAccount">[00000000000000000000]</span><button type="button" class="copy" data-copy="donAccount">Скопировать</button></dd></div>
-          <div class="req"><dt>Банк</dt><dd><span data-k="donBank">[Наименование банка]</span><button type="button" class="copy" data-copy="donBank">Скопировать</button></dd></div>
-          <div class="req"><dt>БИК</dt><dd><span data-k="donBik">[000000000]</span><button type="button" class="copy" data-copy="donBik">Скопировать</button></dd></div>
-          <div class="req"><dt>Корр. счёт</dt><dd><span data-k="donCorr">[00000000000000000000]</span><button type="button" class="copy" data-copy="donCorr">Скопировать</button></dd></div>
-          <div class="req"><dt>Назначение платежа</dt><dd><span data-k="donPurpose">Добровольное пожертвование на уставную деятельность</span><button type="button" class="copy" data-copy="donPurpose">Скопировать</button></dd></div>
-        </dl>
-      </div>
-      <aside class="qr-box">
-        <h3>Оплата по QR-коду</h3>
-        <div id="qr" class="qr" aria-live="polite"><p class="muted">QR-код появится, когда администратор заполнит реквизиты.</p></div>
-        <p class="muted small">Откройте приложение банка, выберите «Оплата по QR» и наведите камеру. Реквизиты подставятся сами, останется ввести сумму.</p>
-        <p class="small"><a data-href="donReport" href="#">Отчёты о расходовании пожертвований</a></p>
-      </aside>
+  <div class="wrap donate">
+    <div>
+      <h2>Пожертвовать деньги</h2>
+      <p class="muted" style="max-width:52ch">Отсканируйте QR-код камерой телефона или нажмите кнопку, чтобы перейти к оплате. Наличные сотрудники не принимают.</p>
+      <p style="margin-top:24px"><a class="btn btn-main" id="payBtn" data-href="donLink" href="#donate" hidden>Перейти к оплате</a></p>
+      <p class="muted small">Хотите помочь как организация? Звоните: <a data-k="phone" data-tel href="tel:+73952000000">+7 (3952) 00-00-00</a>.</p>
     </div>
-    <p class="callout">Хотите помочь как организация, оформить договор пожертвования или получить подтверждение для налогового вычета? Звоните: <a data-k="phone" data-tel href="tel:+73952000000">+7 (3952) 00-00-00</a>.</p>
+    <div class="qr-box"><div id="qr" class="qr" aria-live="polite"><p class="muted">QR-код появится, когда администратор добавит ссылку для оплаты.</p></div></div>
   </div>
 </section>
 
@@ -455,15 +432,7 @@ const FIELDS = [
   ['date3', 'Дата новости «Байкал»'],
   ['date4', 'Дата новости «Робототехника»'],
   ['money', 'Ответ: «Вы принимаете деньги?»', '', 'full', 'textarea'],
-  ['donRecipient', 'Пожертвования: получатель', 'Как в банковских реквизитах', 'full'],
-  ['donInn', 'Пожертвования: ИНН'],
-  ['donKpp', 'Пожертвования: КПП'],
-  ['donAccount', 'Расчётный счёт', '20 цифр'],
-  ['donCorr', 'Корр. счёт', '20 цифр'],
-  ['donBank', 'Банк', '', 'full'],
-  ['donBik', 'БИК', '9 цифр'],
-  ['donReport', 'Ссылка на отчёты', 'https://…'],
-  ['donPurpose', 'Назначение платежа', '', 'full'],
+  ['donLink', 'Ссылка для оплаты (из неё делается QR-код)', 'Ссылка СБП, страница сбора или оплаты от банка', 'full'],
 ];
 let DATA = {};
 const defaults = {};
@@ -476,35 +445,23 @@ function applyData(d) {
     if (el.hasAttribute('data-tel') && v) el.href = 'tel:' + v.replace(/[^\d+]/g, '');
     if (el.hasAttribute('data-mail') && v) el.href = 'mailto:' + v;
   });
-  document.querySelectorAll('[data-href]').forEach(el => { const v = (d[el.dataset.href] || '').trim(); if (v) el.href = v; });
+  document.querySelectorAll('[data-href]').forEach(el => { const v = (d[el.dataset.href] || '').trim(); if (/^https?:\/\//i.test(v)) el.href = v; });
   const map = (d.map || '').trim(), fr = document.querySelector('[data-src="map"]');
   if (map && /^https:\/\/yandex\.ru\/map-widget\//.test(map) && fr.src !== map) fr.src = map;
   renderQR(d);
   if (d.name) document.title = `Иркутский детский дом «${d.name}»`;
 }
 
-/* QR для оплаты по ГОСТ Р 56042-2014 — читают приложения всех российских банков */
+/* QR-код из ссылки для оплаты */
 function renderQR(d) {
-  const box = document.getElementById('qr'), v = k => (d[k] || '').trim();
-  const ok = v('donRecipient') && /^\d{20}$/.test(v('donAccount')) && /^\d{9}$/.test(v('donBik')) && v('donBank') && /^\d{20}$/.test(v('donCorr'));
-  if (!ok || typeof qrcode !== 'function') return;
-  const clean = t => t.replace(/\|/g, ' ');
-  let str = `ST00012|Name=${clean(v('donRecipient'))}|PersonalAcc=${v('donAccount')}|BankName=${clean(v('donBank'))}|BIC=${v('donBik')}|CorrespAcc=${v('donCorr')}`;
-  if (v('donInn')) str += `|PayeeINN=${v('donInn')}`;
-  if (v('donKpp')) str += `|KPP=${v('donKpp')}`;
-  str += `|Purpose=${clean(v('donPurpose') || defaults.donPurpose)}`;
-  qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
-  const q = qrcode(0, 'M'); q.addData(str, 'Byte'); q.make();
+  const box = document.getElementById('qr'), btn = document.getElementById('payBtn');
+  const link = (d.donLink || '').trim();
+  if (!/^https?:\/\//i.test(link) || typeof qrcode !== 'function') return;
+  btn.hidden = false; btn.href = link; btn.target = '_blank'; btn.rel = 'noopener';
+  const q = qrcode(0, 'M'); q.addData(link); q.make();
   box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
   box.querySelector('svg').setAttribute('aria-label', 'QR-код для оплаты пожертвования');
 }
-
-document.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
-  const t = document.querySelector(`[data-k="${b.dataset.copy}"]`).textContent.trim();
-  try { await navigator.clipboard.writeText(t); b.textContent = 'Скопировано'; }
-  catch { b.textContent = 'Не удалось'; }
-  setTimeout(() => b.textContent = 'Скопировать', 1800);
-});
 
 fetch('data.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).then(d => { DATA = d; applyData(d); }).catch(() => {});
 

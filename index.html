@@ -47,7 +47,7 @@ header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0
 .nav{display:flex;align-items:center;gap:32px;height:72px}
 .brand{text-decoration:none;color:var(--text);line-height:1.2;margin-right:auto}
 .brand b{display:block;font:700 1.15rem var(--serif)}
-.brand span{font-size:.85rem;color:var(--muted)}
+.brand > span{font-size:.85rem;color:var(--muted)}
 .menu{display:flex;gap:26px;list-style:none}
 .menu a{color:var(--text);text-decoration:none;font-weight:500}
 .menu a:hover{color:var(--blue)}
@@ -131,6 +131,24 @@ dd a{color:var(--text)}
 footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:.9rem;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
+/* админ */
+.admin-btn{display:block;margin:18px 0 0 auto;background:none;border:0;font:400 .75rem var(--sans);color:#b8c0c6;opacity:.5;cursor:pointer;padding:4px}
+.admin-btn:hover,.admin-btn:focus-visible{opacity:1;color:var(--muted)}
+dialog{margin:auto;border:0;border-radius:10px;padding:0;width:min(640px,94vw);max-height:90vh;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(20,30,40,.5)}
+#adminForm{padding:28px;gap:14px}
+.adm-head{display:flex;justify-content:space-between;align-items:center}
+.adm-head h2{margin:0;font-size:1.5rem}
+.adm-x{background:none;border:0;font-size:1.2rem;cursor:pointer;color:var(--muted);padding:6px}
+.adm-note{font-size:.9rem}
+#admFields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#admFields .full{grid-column:1/-1}
+#admFields small{display:block;font-weight:400;color:var(--muted);font-size:.8rem;margin-top:4px}
+.adm-actions{display:flex;gap:10px;flex-wrap:wrap}
+#admStatus.err{color:var(--red)}
+#admStatus.ok{color:#2c6b40}
+@media (max-width:600px){#admFields{grid-template-columns:1fr}}
+
 @media (max-width:960px){
   .menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px 24px 16px;border-bottom:1px solid var(--line)}
   .menu.open{display:flex}
@@ -156,7 +174,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#"><b>Детский дом «[Название]»</b><span>г. Иркутск</span></a>
+    <a class="brand" href="#"><b>Детский дом «<span data-k="name">[Название]</span>»</b><span>г. Иркутск</span></a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Меню</button>
     <ul class="menu" id="menu">
       <li><a href="#about">О доме</a></li>
@@ -165,7 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <li><a href="#needs">Нужды</a></li>
       <li><a href="#contacts">Контакты</a></li>
     </ul>
-    <a class="phone" href="tel:+73952000000">+7 (3952) 00-00-00</a>
+    <a class="phone" data-k="phone" data-tel href="tel:+73952000000">+7 (3952) 00-00-00</a>
   </div>
 </header>
 
@@ -173,8 +191,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1>Иркутский детский дом «[Название]»</h1>
-      <p>Здесь живут [00] ребят от 3 до 18 лет. Мы ищем для них семьи, наставников и волонтёров.</p>
+      <h1>Иркутский детский дом «<span data-k="name">[Название]</span>»</h1>
+      <p>Здесь живут <span data-k="kids">[00]</span> ребят от 3 до 18 лет. Мы ищем для них семьи, наставников и волонтёров.</p>
       <div class="btns">
         <a href="#help" class="btn btn-main">Как помочь</a>
         <a href="#family" class="btn btn-sec">Принять ребёнка в семью</a>
@@ -190,7 +208,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div>
       <h2>О доме</h2>
       <p class="lede">Мы стараемся, чтобы у ребят было то же, что у детей в семье: свои вещи, любимые занятия и взрослые, которым можно доверять.</p>
-      <p class="muted">[Полное наименование учреждения] работает с [год] года. Учредитель — Министерство социального развития, опеки и попечительства Иркутской области. Ребята учатся в обычных школах города, ходят в кружки и секции, летом ездят в лагеря на Байкале.</p>
+      <p class="muted"><span data-k="fullName">[Полное наименование учреждения]</span> работает с <span data-k="year">[год]</span> года. Учредитель — Министерство социального развития, опеки и попечительства Иркутской области. Ребята учатся в обычных школах города, ходят в кружки и секции, летом ездят в лагеря на Байкале.</p>
       <ul class="plain">
         <li><b>Учёба</b><span>Воспитатели помогают с уроками, к старшеклассникам приходят репетиторы.</span></li>
         <li><b>Здоровье</b><span>В штате врачи, психологи и логопеды.</span></li>
@@ -224,14 +242,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <li><div><h3>Знакомство</h3><p>Встречи с ребёнком в доме, потом прогулки и гостевой режим.</p></div></li>
       <li><div><h3>Ребёнок дома</h3><p>Мы продолжаем помогать семье и после переезда.</p></div></li>
     </ol>
-    <p class="callout">Первый разговор ни к чему не обязывает. Звоните: <a href="tel:+73952000000"><b>+7 (3952) 00-00-00</b></a>, по будням с 9:00 до 17:00.</p>
+    <p class="callout">Первый разговор ни к чему не обязывает. Звоните: <b><a data-k="phone" data-tel href="tel:+73952000000">+7 (3952) 00-00-00</a></b>, по будням с 9:00 до 17:00.</p>
   </div>
 </section>
 
 <section id="needs">
   <div class="wrap">
     <h2>Что нужно сейчас</h2>
-    <p class="muted">Список обновлён [дата]. Перед покупкой позвоните: что-то могли уже привезти.</p>
+    <p class="muted">Список обновлён <span data-k="needsDate">[дата]</span>. Перед покупкой позвоните: что-то могли уже привезти.</p>
     <table class="needs">
       <thead><tr><th>Что</th><th>Подробности</th><th>Осталось</th></tr></thead>
       <tbody>
@@ -244,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <tr class="closed"><td>Новогодние подарки</td><td>Собрали, спасибо!</td><td>0</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:24px">Вещи принимаем по будням с 9:00 до 17:00. Договориться о передаче: <a href="tel:+73952000000">+7 (3952) 00-00-00</a>.</p>
+    <p style="margin-top:24px">Вещи принимаем по будням с 9:00 до 17:00. Договориться о передаче: <a data-k="phone" data-tel href="tel:+73952000000">+7 (3952) 00-00-00</a>.</p>
   </div>
 </section>
 
@@ -254,14 +272,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="news">
       <article class="news-main">
         <img src="img/chtenie.jpg" alt="Трое детей читают книгу за столом" loading="lazy" width="730" height="365">
-        <time>[дата]</time>
+        <time data-k="date1">[дата]</time>
         <h3>Готовим новогодний спектакль</h3>
         <p>Ребята сами написали сценарий. Ищем волонтёров, которые помогут сшить костюмы и сделать декорации.</p>
       </article>
       <div class="news-list">
-        <article><time>[дата]</time><h3>Второе место в городском турнире по мини-футболу</h3><p>Команда дома играла против школьных команд Иркутска.</p></article>
-        <article><time>[дата]</time><h3>Лето на Байкале</h3><p>Неделя в лагере в Листвянке, нерпинарий и поход по Кругобайкальской железной дороге.</p></article>
-        <article><time>[дата]</time><h3>Новый кружок робототехники</h3><p>Занятия ведут студенты ИРНИТУ, по субботам.</p></article>
+        <article><time data-k="date2">[дата]</time><h3>Второе место в городском турнире по мини-футболу</h3><p>Команда дома играла против школьных команд Иркутска.</p></article>
+        <article><time data-k="date3">[дата]</time><h3>Лето на Байкале</h3><p>Неделя в лагере в Листвянке, нерпинарий и поход по Кругобайкальской железной дороге.</p></article>
+        <article><time data-k="date4">[дата]</time><h3>Новый кружок робототехники</h3><p>Занятия ведут студенты ИРНИТУ, по субботам.</p></article>
       </div>
     </div>
   </div>
@@ -303,7 +321,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2>Частые вопросы</h2>
     <details><summary>Можно приехать и поиграть с детьми?</summary><p>Только по предварительной договорённости. Все гости сначала встречаются с координатором — так мы защищаем ребят.</p></details>
     <details><summary>Можно привезти подарки на Новый год?</summary><p>Да, но сначала позвоните. Мы скажем, что нужно, и проследим, чтобы подарки получили все.</p></details>
-    <details><summary>Вы принимаете деньги?</summary><p>[Укажите порядок: например, только безналичный перевод на счёт учреждения или фонда-партнёра. Наличные сотрудники не принимают.]</p></details>
+    <details><summary>Вы принимаете деньги?</summary><p><span data-k="money">[Укажите порядок: например, только безналичный перевод на счёт учреждения или фонда-партнёра. Наличные сотрудники не принимают.]</span></p></details>
     <details><summary>Можно взять ребёнка в гости на выходные?</summary><p>Да, это гостевой режим. Нужно пройти проверку и получить разрешение органа опеки.</p></details>
   </div>
 </section>
@@ -313,15 +331,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2>Контакты</h2>
     <div class="contacts">
       <dl>
-        <div><dt>Адрес</dt><dd>г. Иркутск, ул. [Улица], д. [00]</dd></div>
-        <div><dt>Телефон</dt><dd><a href="tel:+73952000000">+7 (3952) 00-00-00</a></dd></div>
-        <div><dt>Почта</dt><dd><a href="mailto:info@example.ru">info@example.ru</a></dd></div>
+        <div><dt>Адрес</dt><dd>г. Иркутск, <span data-k="address">ул. [Улица], д. [00]</span></dd></div>
+        <div><dt>Телефон</dt><dd><a data-k="phone" data-tel href="tel:+73952000000">+7 (3952) 00-00-00</a></dd></div>
+        <div><dt>Почта</dt><dd><a data-k="email" data-mail href="mailto:info@example.ru">info@example.ru</a></dd></div>
         <div><dt>Часы работы</dt><dd>Пн–Пт, 9:00–17:00, посещение по записи</dd></div>
-        <div><dt>Соцсети</dt><dd><a href="#">ВКонтакте</a>, <a href="#">Telegram</a></dd></div>
+        <div><dt>Соцсети</dt><dd><a data-href="vk" href="#">ВКонтакте</a>, <a data-href="tg" href="#">Telegram</a></dd></div>
       </dl>
       <div class="map">
         <!-- Замените src: Яндекс.Карты → «Поделиться» → «Виджет с картой» -->
-        <iframe src="https://yandex.ru/map-widget/v1/?ll=104.280606%2C52.289588&z=12" loading="lazy" title="Карта"></iframe>
+        <iframe data-src="map" src="https://yandex.ru/map-widget/v1/?ll=104.280606%2C52.289588&z=12" loading="lazy" title="Карта"></iframe>
       </div>
     </div>
   </div>
@@ -330,10 +348,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="y"></span> [Полное наименование учреждения]. ИНН [0000000000], ОГРН [0000000000000]</span>
+    <span>© <span id="y"></span> <span data-k="fullName">[Полное наименование учреждения]</span>. ИНН <span data-k="inn">[0000000000]</span>, ОГРН <span data-k="ogrn">[0000000000000]</span></span>
     <span><a href="#">Документы и отчёты</a> · <a href="#">Политика конфиденциальности</a></span>
   </div>
+  <div class="wrap"><button type="button" id="adminBtn" class="admin-btn" aria-label="Вход для администратора">управление</button></div>
 </footer>
+
+<dialog id="admin" aria-labelledby="adminTitle">
+  <form method="dialog" id="adminForm">
+    <div class="adm-head">
+      <h2 id="adminTitle">Данные сайта</h2>
+      <button type="button" class="adm-x" id="adminClose" aria-label="Закрыть">✕</button>
+    </div>
+    <p class="muted adm-note">Изменения сохраняются в репозиторий на GitHub и появляются на сайте примерно через минуту.</p>
+    <div id="admFields"></div>
+    <label>Ключ доступа GitHub<input type="password" id="admToken" autocomplete="off" placeholder="github_pat_…"></label>
+    <label class="agree"><input type="checkbox" id="admRemember" checked> Запомнить ключ на этом устройстве</label>
+    <div class="adm-actions">
+      <button type="button" class="btn btn-main" id="admSave">Сохранить на сайте</button>
+      <button type="button" class="btn btn-sec" id="admForget">Забыть ключ</button>
+    </div>
+    <p id="admStatus" role="status"></p>
+  </form>
+</dialog>
 
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
@@ -341,7 +378,110 @@ const burger = document.getElementById('burger'), menu = document.getElementById
 burger.onclick = () => burger.setAttribute('aria-expanded', menu.classList.toggle('open'));
 menu.onclick = e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } };
 
-const EMAIL = 'info@example.ru';
+/* ===== Данные сайта: берутся из data.json, правятся через панель «управление» ===== */
+const REPO = (() => {
+  const owner = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : 'timabelorusskih533-stack';
+  const repo = location.pathname.split('/').filter(Boolean)[0] || 'irkdetdom';
+  return { owner, repo, file: 'data.json' };
+})();
+const FIELDS = [
+  ['name', 'Короткое название', 'Например: Солнышко'],
+  ['fullName', 'Полное наименование учреждения', 'Как в уставе', 'full'],
+  ['year', 'Год основания'],
+  ['kids', 'Сколько ребят живёт сейчас'],
+  ['address', 'Адрес (без «г. Иркутск»)', 'ул. Ленина, д. 1'],
+  ['phone', 'Телефон', '+7 (3952) 12-34-56'],
+  ['email', 'Почта'],
+  ['inn', 'ИНН'],
+  ['ogrn', 'ОГРН'],
+  ['vk', 'Ссылка на ВКонтакте', 'https://vk.com/…'],
+  ['tg', 'Ссылка на Telegram', 'https://t.me/…'],
+  ['map', 'Ссылка на карту', 'Яндекс.Карты → Поделиться → Виджет с картой → ссылка из src', 'full'],
+  ['needsDate', 'Дата обновления списка нужд', 'например: 1 декабря'],
+  ['date1', 'Дата новости «Спектакль»'],
+  ['date2', 'Дата новости «Мини-футбол»'],
+  ['date3', 'Дата новости «Байкал»'],
+  ['date4', 'Дата новости «Робототехника»'],
+  ['money', 'Ответ: «Вы принимаете деньги?»', '', 'full', 'textarea'],
+];
+let DATA = {};
+const defaults = {};
+document.querySelectorAll('[data-k]').forEach(el => { defaults[el.dataset.k] ??= el.textContent; });
+
+function applyData(d) {
+  document.querySelectorAll('[data-k]').forEach(el => {
+    const v = (d[el.dataset.k] || '').trim();
+    el.textContent = v || defaults[el.dataset.k];
+    if (el.hasAttribute('data-tel') && v) el.href = 'tel:' + v.replace(/[^\d+]/g, '');
+    if (el.hasAttribute('data-mail') && v) el.href = 'mailto:' + v;
+  });
+  document.querySelectorAll('[data-href]').forEach(el => { const v = (d[el.dataset.href] || '').trim(); if (v) el.href = v; });
+  const map = (d.map || '').trim(), fr = document.querySelector('[data-src="map"]');
+  if (map && /^https:\/\/yandex\.ru\/map-widget\//.test(map) && fr.src !== map) fr.src = map;
+  if (d.name) document.title = `Иркутский детский дом «${d.name}»`;
+}
+
+fetch('data.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).then(d => { DATA = d; applyData(d); }).catch(() => {});
+
+const dlg = document.getElementById('admin'), box = document.getElementById('admFields'),
+      tokenIn = document.getElementById('admToken'), st = document.getElementById('admStatus');
+const status = (t, cls = '') => { st.textContent = t; st.className = cls; };
+
+function openAdmin() {
+  box.innerHTML = '';
+  FIELDS.forEach(([k, label, hint = '', full, type]) => {
+    const l = document.createElement('label');
+    if (full) l.className = 'full';
+    l.textContent = label;
+    const inp = document.createElement(type === 'textarea' ? 'textarea' : 'input');
+    if (type === 'textarea') inp.rows = 3;
+    inp.name = k; inp.value = DATA[k] || '';
+    inp.placeholder = (defaults[k] && !hint) ? defaults[k] : '';
+    l.appendChild(inp);
+    if (hint) { const s = document.createElement('small'); s.textContent = hint; l.appendChild(s); }
+    box.appendChild(l);
+  });
+  try { tokenIn.value = localStorage.getItem('irkdetdom_token') || ''; } catch {}
+  status('');
+  dlg.showModal();
+}
+document.getElementById('adminBtn').onclick = openAdmin;
+document.getElementById('adminClose').onclick = () => dlg.close();
+if (location.hash === '#admin') openAdmin();
+
+document.getElementById('admForget').onclick = () => {
+  try { localStorage.removeItem('irkdetdom_token'); } catch {}
+  tokenIn.value = ''; status('Ключ удалён с этого устройства.', 'ok');
+};
+
+const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+
+document.getElementById('admSave').onclick = async () => {
+  const token = tokenIn.value.trim();
+  if (!token) return status('Вставьте ключ доступа GitHub.', 'err');
+  const next = {};
+  box.querySelectorAll('input,textarea').forEach(i => next[i.name] = i.value.trim());
+  const api = `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/${REPO.file}`;
+  const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
+  status('Сохраняю…');
+  try {
+    const cur = await fetch(api + '?ref=main', { headers });
+    if (cur.status === 401) return status('Ключ не подошёл. Проверьте, что он скопирован целиком и не истёк.', 'err');
+    const sha = cur.ok ? (await cur.json()).sha : undefined;
+    const res = await fetch(api, { method: 'PUT', headers, body: JSON.stringify({
+      message: 'Обновление данных сайта', content: b64(JSON.stringify(next, null, 2) + '\n'), branch: 'main', ...(sha && { sha })
+    })});
+    if (res.status === 403 || res.status === 404) return status('У ключа нет права на запись в этот репозиторий. Дайте ему доступ Contents: Read and write.', 'err');
+    if (!res.ok) return status('GitHub не принял изменения (код ' + res.status + '). Попробуйте ещё раз.', 'err');
+    try { document.getElementById('admRemember').checked ? localStorage.setItem('irkdetdom_token', token) : localStorage.removeItem('irkdetdom_token'); } catch {}
+    DATA = next; applyData(next);
+    status('Сохранено. У посетителей изменения появятся примерно через минуту.', 'ok');
+  } catch (e) {
+    status('Нет связи с GitHub. Проверьте интернет и попробуйте ещё раз.', 'err');
+  }
+};
+
+const EMAIL_DEFAULT = 'info@example.ru';
 document.getElementById('vform').onsubmit = e => {
   e.preventDefault();
   const f = new FormData(e.target), out = document.getElementById('sent');
@@ -349,7 +489,7 @@ document.getElementById('vform').onsubmit = e => {
   if (!f.get('name') || !f.get('phone')) return out.textContent = 'Укажите имя и телефон.';
   if (!f.get('agree')) return out.textContent = 'Отметьте согласие на обработку данных.';
   const body = `Имя: ${f.get('name')}\nТелефон: ${f.get('phone')}\nНаправление: ${f.get('type')}\nКомментарий: ${f.get('about') || '—'}`;
-  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Заявка с сайта')}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:${DATA.email || EMAIL_DEFAULT}?subject=${encodeURIComponent('Заявка с сайта')}&body=${encodeURIComponent(body)}`;
   out.className = ''; out.textContent = 'Откроется почта с готовым письмом — отправьте его, и координатор вам позвонит.';
 };
 </script>

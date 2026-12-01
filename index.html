@@ -5,248 +5,159 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Иркутский детский дом «[Название]»</title>
 <meta name="description" content="Иркутский детский дом «[Название]»: как помочь, стать волонтёром или наставником, принять ребёнка в семью. Актуальные нужды и контакты.">
-<meta name="theme-color" content="#13324a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2313324a'/><path d='M14 30 L32 12 L50 30 V52 H14Z' fill='none' stroke='%23d9964a' stroke-width='5' stroke-linejoin='round'/><rect x='26' y='34' width='12' height='12' fill='%23f6c56b'/></svg>">
+<meta name="theme-color" content="#1f4e6e">
+<meta property="og:image" content="img/kniga.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#13324a;        /* байкальская глубина */
-  --ink-2:#1d4766;
-  --ice:#e7f1f5;        /* лёд */
-  --snow:#fbfcfd;
-  --wood:#c8873a;       /* резное дерево */
-  --wood-d:#9c6224;
-  --rowan:#b8322a;      /* рябина */
-  --lamp:#f6c56b;       /* свет в окне */
-  --text:#1b2833;
-  --muted:#5a6b78;
-  --line:#d3e2ea;
-  --serif:'Alegreya',Georgia,serif;
+  --text:#1c2730;
+  --muted:#5b6770;
+  --line:#e2e6e9;
+  --bg-alt:#f3f5f6;
+  --blue:#1f4e6e;
+  --blue-d:#163a53;
+  --red:#a8322b;
   --sans:'Golos Text',system-ui,sans-serif;
+  --serif:'PT Serif',Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);font-size:1.0625rem;line-height:1.6;color:var(--text);background:var(--snow);-webkit-font-smoothing:antialiased}
-img,svg{display:block;max-width:100%}
-a{color:var(--ink-2);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--wood);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.1;color:var(--ink);letter-spacing:-.01em}
-h2{font-size:clamp(2rem,4.4vw,3.2rem);max-width:16ch}
-h3{font-size:1.4rem;font-weight:700}
-.intro{color:var(--muted);max-width:56ch;margin-top:16px;font-size:1.1rem}
-.sec{padding:110px 0}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font:600 1rem var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.btn-wood{background:var(--wood);color:#fff}.btn-wood:hover{background:var(--wood-d)}
-.btn-line{border-color:rgba(255,255,255,.4);color:#fff}.btn-line:hover{border-color:#fff}
-.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:var(--ink-2)}
+body{font:400 17px/1.6 var(--sans);color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--blue-d)}
+:focus-visible{outline:3px solid #e0a030;outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.15;color:var(--text)}
+h1{font-size:clamp(2.1rem,4.6vw,3.3rem)}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:14px}
+h3{font-size:1.15rem;font-weight:600;line-height:1.3;margin-bottom:6px}
+p+p{margin-top:12px}
+.muted{color:var(--muted)}
+section{padding:88px 0}
+.alt{background:var(--bg-alt)}
+.btn{display:inline-block;padding:13px 24px;border-radius:6px;font:600 1rem var(--sans);text-decoration:none;border:1.5px solid var(--blue);cursor:pointer}
+.btn-main{background:var(--blue);color:#fff}.btn-main:hover{background:var(--blue-d);color:#fff}
+.btn-sec{background:#fff;color:var(--blue)}.btn-sec:hover{background:var(--bg-alt)}
 
-/* резной подзор — фирменная лента-разделитель */
-.lace{height:34px;background-repeat:repeat-x;background-size:68px 34px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 34'%3E%3Cpath d='M0 0H68V10C68 24 56 34 34 34C12 34 0 24 0 10Z' fill='%2313324a'/%3E%3Ccircle cx='34' cy='17' r='5' fill='%23fbfcfd'/%3E%3Cpath d='M30 4h8l-4 6z' fill='%23fbfcfd'/%3E%3Ccircle cx='12' cy='8' r='2.4' fill='%23fbfcfd'/%3E%3Ccircle cx='56' cy='8' r='2.4' fill='%23fbfcfd'/%3E%3C/svg%3E")}
-.lace.ice{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 34'%3E%3Cpath d='M0 0H68V10C68 24 56 34 34 34C12 34 0 24 0 10Z' fill='%23e7f1f5'/%3E%3Ccircle cx='34' cy='17' r='5' fill='%23fbfcfd'/%3E%3Cpath d='M30 4h8l-4 6z' fill='%23fbfcfd'/%3E%3Ccircle cx='12' cy='8' r='2.4' fill='%23fbfcfd'/%3E%3Ccircle cx='56' cy='8' r='2.4' fill='%23fbfcfd'/%3E%3C/svg%3E")}
+/* шапка */
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;gap:32px;height:72px}
+.brand{text-decoration:none;color:var(--text);line-height:1.2;margin-right:auto}
+.brand b{display:block;font:700 1.15rem var(--serif)}
+.brand span{font-size:.85rem;color:var(--muted)}
+.menu{display:flex;gap:26px;list-style:none}
+.menu a{color:var(--text);text-decoration:none;font-weight:500}
+.menu a:hover{color:var(--blue)}
+.phone{font-weight:600;text-decoration:none;color:var(--text);white-space:nowrap}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:500 .95rem var(--sans);cursor:pointer}
 
-/* ── Шапка ── */
-.top{position:absolute;top:0;left:0;right:0;z-index:20}
-.top.fixed{position:fixed;background:rgba(19,50,74,.96);backdrop-filter:blur(8px);box-shadow:0 2px 20px rgba(0,0,0,.15)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
-.brand svg{width:42px;height:42px}
-.brand b{font-family:var(--serif);font-size:1.25rem;font-weight:800;line-height:1}
-.brand small{display:block;font-size:.8rem;opacity:.7;margin-top:3px}
-.menu{display:flex;gap:30px;list-style:none}
-.menu a{color:#fff;text-decoration:none;font-weight:500;opacity:.85}
-.menu a:hover{opacity:1;color:var(--lamp)}
-.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:8px}
-.burger span{display:block;width:26px;height:2px;background:#fff;margin:6px 0;transition:.25s}
+/* первый экран */
+.hero{padding:56px 0 88px}
+.hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.hero p{font-size:1.15rem;color:var(--muted);margin:22px 0 32px;max-width:40ch}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
 
-/* ── Первый экран ── */
-.hero{background:radial-gradient(ellipse 90% 70% at 70% 30%,#24577c 0%,var(--ink) 60%);color:#fff;padding:150px 0 40px;position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.hero h1{color:#fff;font-size:clamp(2.6rem,6.2vw,5rem);line-height:1;max-width:11ch}
-.hero p{font-size:1.2rem;opacity:.85;max-width:44ch;margin:26px 0 36px}
-.hero .btns{display:flex;gap:14px;flex-wrap:wrap}
-.hero-foot{display:flex;gap:48px;margin-top:64px;padding-top:28px;border-top:1px solid rgba(255,255,255,.15);flex-wrap:wrap}
-.hero-foot div{font-size:.95rem;opacity:.75;max-width:22ch}
-.hero-foot strong{display:block;font-family:var(--serif);font-size:2.2rem;color:var(--lamp);opacity:1;line-height:1.1}
-.window{max-width:430px;margin:0 auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
-.window .flake{animation:fall linear infinite}
-@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(320px)}}
-.window .lit{animation:glow 4s ease-in-out infinite alternate}
-@keyframes glow{from{opacity:.75}to{opacity:1}}
+/* о доме */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:45% center;border-radius:8px}
+.about .lede{font:400 1.3rem/1.5 var(--serif);margin-bottom:22px}
+.plain{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.plain li{padding:16px 0;border-bottom:1px solid var(--line)}
+.plain b{display:block;font-weight:600}
+.plain span{color:var(--muted)}
 
-/* ── О доме ── */
-.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}
-.about-grid .lede{font-family:var(--serif);font-size:clamp(1.4rem,2.4vw,1.85rem);line-height:1.35;color:var(--ink);font-weight:500}
-.day{list-style:none;margin-top:40px;border-left:3px solid var(--wood);padding-left:28px;display:grid;gap:26px}
-.day li{position:relative}
-.day li::before{content:"";position:absolute;left:-37px;top:7px;width:15px;height:15px;border-radius:50%;background:var(--snow);border:3px solid var(--wood)}
-.day time{font-weight:700;color:var(--wood-d);font-size:.95rem}
-.day h3{font-size:1.2rem;margin:2px 0 4px}
-.day p{color:var(--muted)}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border-radius:22px;overflow:hidden;margin-top:44px}
-.facts div{background:var(--snow);padding:24px}
-.facts b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--ink);margin-bottom:4px}
-.facts span{color:var(--muted);font-size:.95rem}
+/* как помочь */
+.ways{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;margin-top:40px}
+.way{padding:26px 0;border-top:1px solid #cfd6db}
+.way p{color:var(--muted);max-width:52ch}
+.way a{display:inline-block;margin-top:10px;font-weight:600}
 
-/* ── Как помочь ── */
-.help{background:var(--ice)}
-.help-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
-.ways{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:20px}
-.way{background:#fff;border-radius:26px;padding:34px;display:flex;flex-direction:column;gap:12px}
-.way p{color:var(--muted)}
-.way .act{margin-top:auto;padding-top:10px;font-weight:600}
-.way svg{width:46px;height:46px}
-.way.big{grid-row:span 2;background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.way.big h3{color:#fff;font-size:2rem}
-.way.big p{color:rgba(255,255,255,.8);font-size:1.08rem}
-.way.big .act a{color:var(--lamp)}
-.way.big .reqs{list-style:none;display:grid;gap:10px;margin:8px 0}
-.way.big .reqs li{display:flex;gap:10px;color:rgba(255,255,255,.85)}
-.way.big .reqs li::before{content:"";flex:0 0 8px;height:8px;margin-top:9px;border-radius:50%;background:var(--wood)}
-.way.wide{grid-column:span 2;flex-direction:row;align-items:center;gap:30px;background:#fff6e8}
-.way.wide > div{flex:1}
+/* путь в семью */
+.steps{list-style:none;counter-reset:s;margin-top:36px;max-width:760px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font:700 1.5rem/1.2 var(--serif);color:var(--blue)}
+.steps p{color:var(--muted)}
+.callout{margin-top:36px;padding:22px 24px;border-left:4px solid var(--blue);background:var(--bg-alt);max-width:760px}
 
-/* ── Путь в семью ── */
-.path-list{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:60px;counter-reset:s;position:relative}
-.path-list::before{content:"";position:absolute;top:31px;left:10%;right:10%;height:2px;background:repeating-linear-gradient(90deg,var(--wood) 0 10px,transparent 10px 18px)}
-.path-list li{counter-increment:s;text-align:center;padding:0 12px;position:relative}
-.path-list li::before{content:counter(s);display:grid;place-items:center;width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:var(--snow);border:2px solid var(--wood);font:800 1.6rem var(--serif);color:var(--wood-d);position:relative}
-.path-list li:last-child::before{background:var(--wood);color:#fff;content:"♥"}
-.path-list h3{font-size:1.1rem;margin-bottom:6px}
-.path-list p{font-size:.93rem;color:var(--muted)}
-.path-note{margin-top:50px;padding:24px 28px;border-radius:18px;background:var(--ice);display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+/* нужды */
+.needs{margin-top:32px;border-collapse:collapse;width:100%}
+.needs th{text-align:left;font-size:.9rem;font-weight:600;color:var(--muted);padding:0 16px 10px 0;border-bottom:1.5px solid var(--text)}
+.needs td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.needs td:first-child{font-weight:600;width:34%}
+.needs td:last-child{white-space:nowrap;color:var(--muted)}
+.urgent{color:var(--red);font-weight:600}
+.closed td{color:var(--muted)!important;text-decoration:line-through}
 
-/* ── Нужды ── */
-.needs-sec{background:var(--ink);color:#fff}
-.needs-sec h2{color:#fff}
-.needs-sec .intro{color:rgba(255,255,255,.7)}
-.needs-top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:#fff;padding:9px 18px;border-radius:999px;font:500 .95rem var(--sans);cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--lamp);border-color:var(--lamp);color:var(--ink)}
-.needs{margin-top:44px;border-top:1px solid rgba(255,255,255,.15)}
-.need{display:grid;grid-template-columns:110px 1fr 220px;gap:28px;align-items:center;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.15)}
-.need[hidden]{display:none}
-.pill{font-size:.82rem;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1);justify-self:start}
-.pill.urgent{background:var(--rowan)}
-.pill.ok{background:#3e7a55}
-.need h3{color:#fff;font-size:1.3rem}
-.need p{color:rgba(255,255,255,.65);font-size:.95rem}
-.meter{font-size:.85rem;color:rgba(255,255,255,.7)}
-.meter i{display:block;height:6px;background:rgba(255,255,255,.12);border-radius:6px;margin-top:8px;overflow:hidden}
-.meter i::after{content:"";display:block;height:100%;width:var(--p);background:var(--lamp);border-radius:6px}
-.need.done .meter i::after{background:#6fbf8b}
-.needs-cta{margin-top:40px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;color:rgba(255,255,255,.75)}
+/* новости */
+.news{display:grid;grid-template-columns:7fr 5fr;gap:48px;margin-top:36px}
+.news-main img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:8px;margin-bottom:18px}
+.news time{font-size:.9rem;color:var(--muted)}
+.news-main h3{font:700 1.5rem/1.25 var(--serif);margin:4px 0 8px}
+.news-list article{padding:20px 0;border-top:1px solid var(--line)}
+.news-list article:first-child{border-top:0;padding-top:0}
+.news-list p,.news-main p{color:var(--muted)}
 
-/* ── Новости ── */
-.news-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-top:56px}
-.post{border-radius:26px;overflow:hidden;background:var(--ice);display:flex;flex-direction:column}
-.post .art{aspect-ratio:16/9;position:relative}
-.post .art svg{width:100%;height:100%}
-.post .txt{padding:26px 28px 30px}
-.post time{font-size:.9rem;color:var(--wood-d);font-weight:600}
-.post h3{margin:6px 0 8px}
-.post p{color:var(--muted)}
-.post.main h3{font-size:1.9rem}
-.side{display:grid;gap:24px}
-.side .post{flex-direction:row}
-.side .post .art{aspect-ratio:auto;flex:0 0 38%}
+/* заявка */
+.vol{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.vol ul{margin:22px 0 0 20px;color:var(--muted)}
+.vol li+li{margin-top:8px}
+form{display:grid;gap:16px}
+label{font-weight:600;font-size:.95rem}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid #c5ccd1;border-radius:6px;font:400 1rem var(--sans);color:var(--text);background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.agree{display:flex;gap:10px;font-weight:400;font-size:.9rem;color:var(--muted)}
+.agree input{width:auto;margin-top:4px}
+#sent{font-weight:600}
+#sent.err{color:var(--red)}
 
-/* ── Волонтёрам ── */
-.vol-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
-.form{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:36px;display:grid;gap:18px}
-.form label{font-weight:600;font-size:.95rem;color:var(--ink)}
-.form input,.form select,.form textarea{display:block;width:100%;margin-top:7px;padding:13px 15px;border:1.5px solid var(--line);border-radius:14px;font:400 1rem var(--sans);background:var(--snow);color:var(--text)}
-.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--wood);background:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chips label{font-weight:500;cursor:pointer}
-.chips label{position:relative}
-.form .chips input{position:absolute;inset:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
-.chips span{display:inline-block;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);font-size:.93rem;transition:.15s}
-.chips input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
-.chips input:focus-visible + span{outline:3px solid var(--wood);outline-offset:2px}
-.agree{display:flex;gap:10px;align-items:flex-start;font-weight:400!important;font-size:.88rem!important;color:var(--muted)!important}
-.agree input{width:auto!important;margin-top:4px!important}
-.sent{display:none;padding:16px;border-radius:14px;background:#e3f1e8;color:#2c6342;font-weight:600}
-.sent.show{display:block}
-.rules{margin-top:34px;display:grid;gap:18px}
-.rules div{display:flex;gap:16px}
-.rules svg{flex:0 0 28px;height:28px;color:var(--wood)}
-.rules p{color:var(--muted)}
-.rules b{color:var(--ink)}
+/* вопросы */
+details{border-top:1px solid var(--line);padding:18px 0;max-width:760px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem}
+details p{margin-top:10px;color:var(--muted)}
 
-/* ── FAQ ── */
-.faq{background:var(--ice)}
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
-details{border-bottom:1.5px solid var(--line);padding:22px 0}
-summary{cursor:pointer;list-style:none;font:700 1.2rem var(--serif);color:var(--ink);display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 1.6rem var(--sans);color:var(--wood);line-height:1;transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{margin-top:12px;color:var(--muted);max-width:62ch}
+/* контакты */
+.contacts{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;margin-top:32px}
+dl{display:grid;gap:18px}
+dt{font-size:.9rem;color:var(--muted)}
+dd{font-size:1.1rem;font-weight:500}
+dd a{color:var(--text)}
+.map iframe{width:100%;height:100%;min-height:360px;border:0;border-radius:8px;background:var(--bg-alt)}
 
-/* ── Контакты ── */
-.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;margin-top:50px}
-.clist{display:grid;gap:22px}
-.clist div span{display:block;font-size:.9rem;color:var(--muted)}
-.clist div b,.clist div a{font-size:1.2rem;font-weight:600;color:var(--ink);text-decoration:none}
-.clist div a:hover{color:var(--wood-d)}
-.social{display:flex;gap:10px;margin-top:6px}
-.social a{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--ice);color:var(--ink)}
-.social a:hover{background:var(--ink);color:#fff}
-.map{border-radius:28px;overflow:hidden;min-height:380px;background:var(--ice)}
-.map iframe{width:100%;height:100%;min-height:380px;border:0}
+footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:.9rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
-footer{background:var(--ink);color:rgba(255,255,255,.7);padding:50px 0 40px;font-size:.93rem}
-.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
-footer a{color:#fff}
-.legal{margin-top:24px;font-size:.82rem;opacity:.6;max-width:80ch}
-
-@media (max-width:980px){
-  .menu{position:fixed;inset:78px 0 auto 0;flex-direction:column;gap:0;background:var(--ink);padding:10px 24px 24px;display:none}
+@media (max-width:960px){
+  .menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px 24px 16px;border-bottom:1px solid var(--line)}
   .menu.open{display:flex}
-  .menu a{display:block;padding:12px 0;font-size:1.1rem}
+  .menu a{display:block;padding:10px 0}
   .burger{display:block}
-  .nav .btn{display:none}
-  .hero{padding-top:120px}
-  .hero-grid,.about-grid,.vol-grid,.faq-grid,.contact-grid,.news-grid{grid-template-columns:1fr;gap:44px}
-  .window{max-width:320px}
-  .ways{grid-template-columns:1fr 1fr}
-  .way.big{grid-row:auto;grid-column:span 2}
-  .path-list{grid-template-columns:1fr;gap:28px;text-align:left}
-  .path-list::before{top:0;bottom:0;left:31px;right:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--wood) 0 10px,transparent 10px 18px)}
-  .path-list li{display:grid;grid-template-columns:64px 1fr;column-gap:20px;text-align:left;padding:0}
-  .path-list li::before{margin:0;grid-row:span 2}
-  .need{grid-template-columns:1fr;gap:10px}
+  .phone{display:none}
+  .hero-grid,.about,.vol,.contacts,.news{grid-template-columns:1fr;gap:36px}
+  .hero-grid figure{order:-1}
+  .about img{aspect-ratio:3/2}
+  .ways{grid-template-columns:1fr}
 }
 @media (max-width:600px){
-  .sec{padding:76px 0}
-  .ways{grid-template-columns:1fr}
-  .way.big,.way.wide{grid-column:auto}
-  .way.wide{flex-direction:column;align-items:flex-start}
-  .side .post{flex-direction:column}
-  .side .post .art{aspect-ratio:16/9}
-  .facts{grid-template-columns:1fr}
-  .form{padding:24px}
-  .hero-foot{gap:28px}
+  section{padding:60px 0}
+  .hero{padding:24px 0 60px}
+  .needs thead{display:none}
+  .needs tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  .needs td{display:block;border:0;padding:2px 0;width:auto!important;white-space:normal!important}
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="top" id="top">
+<header>
   <div class="wrap nav">
-    <a class="brand" href="#">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30 L32 9 L54 30 V55 H10Z" fill="none" stroke="#d9964a" stroke-width="4" stroke-linejoin="round"/><path d="M18 30 L32 17 L46 30" fill="none" stroke="#d9964a" stroke-width="2.5"/><rect x="25" y="34" width="14" height="14" rx="1" fill="#f6c56b"/><path d="M32 34v14M25 41h14" stroke="#13324a" stroke-width="2"/></svg>
-      <div><b>«[Название]»</b><small>Иркутский детский дом</small></div>
-    </a>
-    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="#"><b>Детский дом «[Название]»</b><span>г. Иркутск</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Меню</button>
     <ul class="menu" id="menu">
       <li><a href="#about">О доме</a></li>
       <li><a href="#help">Как помочь</a></li>
@@ -254,7 +165,7 @@ footer a{color:#fff}
       <li><a href="#needs">Нужды</a></li>
       <li><a href="#contacts">Контакты</a></li>
     </ul>
-    <a href="#volunteer" class="btn btn-wood">Стать волонтёром</a>
+    <a class="phone" href="tel:+73952000000">+7 (3952) 00-00-00</a>
   </div>
 </header>
 
@@ -262,339 +173,185 @@ footer a{color:#fff}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1>В каждом окне кто-то ждёт</h1>
-      <p>Детский дом в Иркутске, где [00] ребят учатся, растут и ждут свою семью. Помочь им можно временем, вещами, знаниями или домом.</p>
+      <h1>Иркутский детский дом «[Название]»</h1>
+      <p>Здесь живут [00] ребят от 3 до 18 лет. Мы ищем для них семьи, наставников и волонтёров.</p>
       <div class="btns">
-        <a href="#help" class="btn btn-wood">Выбрать, как помочь</a>
-        <a href="#family" class="btn btn-line">Как принять ребёнка в семью</a>
+        <a href="#help" class="btn btn-main">Как помочь</a>
+        <a href="#family" class="btn btn-sec">Принять ребёнка в семью</a>
       </div>
     </div>
-
-    <!-- Фирменный элемент: иркутский резной наличник, за ним зимний город и падающий снег -->
-    <svg class="window" viewBox="0 0 400 540" role="img" aria-label="Резное деревянное окно, за ним зимний вечер в Иркутске">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2438"/><stop offset="1" stop-color="#2f6a8f"/></linearGradient>
-        <clipPath id="glass"><path d="M95 205 Q200 140 305 205 V435 H95Z"/></clipPath>
-      </defs>
-      <!-- кокошник -->
-      <path d="M40 210 Q200 40 360 210 L360 232 Q200 75 40 232Z" fill="#c8873a"/>
-      <path d="M70 212 Q200 95 330 212" fill="none" stroke="#9c6224" stroke-width="3"/>
-      <g fill="#13324a">
-        <circle cx="200" cy="118" r="11"/><circle cx="160" cy="132" r="6"/><circle cx="240" cy="132" r="6"/>
-        <circle cx="125" cy="152" r="5"/><circle cx="275" cy="152" r="5"/><circle cx="96" cy="178" r="4"/><circle cx="304" cy="178" r="4"/>
-      </g>
-      <path d="M200 60 L214 92 L200 84 L186 92Z" fill="#c8873a"/>
-      <circle cx="200" cy="52" r="9" fill="#c8873a"/>
-      <!-- стекло со сценой -->
-      <g clip-path="url(#glass)">
-        <rect x="90" y="130" width="220" height="310" fill="url(#sky)"/>
-        <circle cx="255" cy="215" r="17" fill="#f3ead2"/>
-        <path d="M90 360 L120 330 L150 345 L150 440 H90Z" fill="#0b1e2e"/>
-        <path d="M150 350 L190 312 L230 350 V440 H150Z" fill="#102a40"/>
-        <rect class="lit" x="178" y="362" width="24" height="26" fill="#f6c56b"/>
-        <path d="M230 360 L270 332 L310 360 V440 H230Z" fill="#0b1e2e"/>
-        <rect x="258" y="372" width="16" height="18" fill="#f6c56b" opacity=".55"/>
-        <path d="M90 412 Q200 398 310 414 V440 H90Z" fill="#e7f1f5"/>
-        <g fill="#fff">
-          <circle class="flake" cx="110" cy="150" r="2.4" style="animation-duration:7s"/>
-          <circle class="flake" cx="140" cy="130" r="1.6" style="animation-duration:9s;animation-delay:-3s"/>
-          <circle class="flake" cx="175" cy="140" r="2.8" style="animation-duration:8s;animation-delay:-5s"/>
-          <circle class="flake" cx="205" cy="125" r="1.8" style="animation-duration:10s;animation-delay:-1s"/>
-          <circle class="flake" cx="232" cy="150" r="2.2" style="animation-duration:7.5s;animation-delay:-6s"/>
-          <circle class="flake" cx="262" cy="135" r="1.5" style="animation-duration:11s;animation-delay:-2s"/>
-          <circle class="flake" cx="290" cy="145" r="2.6" style="animation-duration:8.5s;animation-delay:-4s"/>
-          <circle class="flake" cx="125" cy="135" r="1.4" style="animation-duration:12s;animation-delay:-8s"/>
-          <circle class="flake" cx="250" cy="128" r="2" style="animation-duration:9.5s;animation-delay:-7s"/>
-          <circle class="flake" cx="160" cy="150" r="1.7" style="animation-duration:10.5s;animation-delay:-9s"/>
-        </g>
-      </g>
-      <!-- рама и переплёт -->
-      <path d="M95 205 Q200 140 305 205 V435 H95Z" fill="none" stroke="#f1e6d3" stroke-width="10"/>
-      <path d="M200 170 V435 M95 300 H305" stroke="#f1e6d3" stroke-width="7"/>
-      <!-- боковые резные пилястры -->
-      <g fill="#c8873a">
-        <rect x="58" y="212" width="30" height="236" rx="4"/><rect x="312" y="212" width="30" height="236" rx="4"/>
-      </g>
-      <g fill="#13324a">
-        <circle cx="73" cy="250" r="6"/><path d="M73 280 l8 14 -8 14 -8 -14z"/><circle cx="73" cy="335" r="6"/><path d="M73 365 l8 14 -8 14 -8 -14z"/><circle cx="73" cy="420" r="6"/>
-        <circle cx="327" cy="250" r="6"/><path d="M327 280 l8 14 -8 14 -8 -14z"/><circle cx="327" cy="335" r="6"/><path d="M327 365 l8 14 -8 14 -8 -14z"/><circle cx="327" cy="420" r="6"/>
-      </g>
-      <!-- подоконная доска и полотенце -->
-      <rect x="40" y="446" width="320" height="18" rx="4" fill="#9c6224"/>
-      <path d="M60 464 H340 V478 Q326 512 312 478 Q298 512 284 478 Q270 512 256 478 Q242 512 228 478 Q214 512 200 478 Q186 512 172 478 Q158 512 144 478 Q130 512 116 478 Q102 512 88 478 Q74 512 60 478Z" fill="#c8873a"/>
-      <g fill="#13324a"><circle cx="102" cy="486" r="3.5"/><circle cx="158" cy="486" r="3.5"/><circle cx="214" cy="486" r="3.5"/><circle cx="270" cy="486" r="3.5"/><circle cx="326" cy="486" r="3.5"/></g>
-    </svg>
-  </div>
-  <div class="wrap hero-foot">
-    <div><strong>[00]</strong>ребят живут в доме сейчас</div>
-    <div><strong>[00]</strong>нашли семью за последние 5 лет</div>
-    <div><strong>[00]</strong>волонтёров приходят каждую неделю</div>
+    <figure><img src="img/kniga.jpg" alt="Мальчик и девочка листают книгу, сидя на ковре" width="1280" height="853"></figure>
   </div>
 </section>
-<div class="lace" aria-hidden="true" style="transform:scaleY(1)"></div>
 
-<section class="sec" id="about">
-  <div class="wrap about-grid">
+<section class="alt" id="about">
+  <div class="wrap about">
+    <img src="img/okno.jpg" alt="Девочка сидит на подоконнике с кубиками" loading="lazy" width="740" height="493">
     <div>
-      <h2>Дом, а не учреждение</h2>
-      <p class="lede" style="margin-top:22px">Мы стараемся, чтобы у ребят было всё, что бывает в обычной семье: свои вещи, любимые занятия, праздники и взрослые, которым можно доверять.</p>
-      <div class="facts">
-        <div><b>Учёба</b><span>Помогаем с уроками, приглашаем репетиторов</span></div>
-        <div><b>Кружки</b><span>Рисование, музыка, робототехника, спорт</span></div>
-        <div><b>Здоровье</b><span>Врачи, психологи и логопеды в штате</span></div>
-        <div><b>После выпуска</b><span>Наставники и помощь с первым жильём и работой</span></div>
-      </div>
-    </div>
-    <div>
-      <h3>Обычный день у нас</h3>
-      <ol class="day">
-        <li><time>7:30</time><h3>Подъём и завтрак</h3><p>Старшие помогают младшим собраться в школу.</p></li>
-        <li><time>8:15</time><h3>Школа</h3><p>Ребята учатся в обычных иркутских школах вместе с ровесниками.</p></li>
-        <li><time>15:00</time><h3>Уроки с воспитателем</h3><p>Здесь часто нужны волонтёры, особенно по математике и английскому.</p></li>
-        <li><time>17:00</time><h3>Кружки и секции</h3><p>Кто-то рисует, кто-то идёт на хоккей, кто-то собирает роботов.</p></li>
-        <li><time>20:00</time><h3>Вечер</h3><p>Ужин, разговоры, настолки и подготовка ко сну.</p></li>
-      </ol>
+      <h2>О доме</h2>
+      <p class="lede">Мы стараемся, чтобы у ребят было то же, что у детей в семье: свои вещи, любимые занятия и взрослые, которым можно доверять.</p>
+      <p class="muted">[Полное наименование учреждения] работает с [год] года. Учредитель — Министерство социального развития, опеки и попечительства Иркутской области. Ребята учатся в обычных школах города, ходят в кружки и секции, летом ездят в лагеря на Байкале.</p>
+      <ul class="plain">
+        <li><b>Учёба</b><span>Воспитатели помогают с уроками, к старшеклассникам приходят репетиторы.</span></li>
+        <li><b>Здоровье</b><span>В штате врачи, психологи и логопеды.</span></li>
+        <li><b>После выпуска</b><span>Помогаем с поступлением, жильём и первой работой.</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<div class="lace ice" aria-hidden="true" style="transform:scaleY(-1)"></div>
-<section class="sec help" id="help">
+<section id="help">
   <div class="wrap">
-    <div class="help-head">
-      <div>
-        <h2>Как вы можете помочь</h2>
-        <p class="intro">Выберите то, что вам ближе. Даже один час в месяц — это уже регулярная встреча, которую ребёнок будет ждать.</p>
-      </div>
-    </div>
+    <h2>Как помочь</h2>
+    <p class="muted" style="max-width:60ch">Больше всего ребятам нужны взрослые, которые приходят регулярно. Вещи тоже важны, но только те, что действительно нужны сейчас.</p>
     <div class="ways">
-      <article class="way big">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#f6c56b" stroke-width="2.5" aria-hidden="true"><circle cx="17" cy="15" r="7"/><circle cx="34" cy="19" r="5"/><path d="M4 42c0-8 6-13 13-13s13 5 13 13M28 42c0-6 3-10 8-10s8 4 8 10"/></svg>
-        <h3>Стать наставником</h3>
-        <p>Наставник — взрослый друг для подростка. Вы встречаетесь раз в неделю или две, гуляете, обсуждаете учёбу и будущую профессию. Для ребёнка это часто первый взрослый, который приходит только к нему.</p>
-        <ul class="reqs">
-          <li>Вам больше 23 лет</li>
-          <li>Готовы встречаться минимум год</li>
-          <li>Пройдёте обучение и встречу с психологом</li>
-        </ul>
-        <p class="act"><a href="#volunteer">Оставить заявку на наставничество</a></p>
-      </article>
-      <article class="way">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#c8873a" stroke-width="2.5" aria-hidden="true"><path d="M8 38V14l16-8 16 8v24"/><path d="M18 38V26h12v12"/></svg>
-        <h3>Волонтёрство</h3>
-        <p>Мастер-классы, помощь с уроками, праздники, поездки по Иркутску и на Байкал.</p>
-        <p class="act"><a href="#volunteer">Записаться</a></p>
-      </article>
-      <article class="way">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#c8873a" stroke-width="2.5" aria-hidden="true"><rect x="7" y="18" width="34" height="22" rx="2"/><path d="M4 12h40v6H4zM24 12v28M24 12c-4-8-12-6-10 0M24 12c4-8 12-6 10 0"/></svg>
-        <h3>Привезти вещи</h3>
-        <p>Только из списка актуальных нужд, новые или в отличном состоянии.</p>
-        <p class="act"><a href="#needs">Открыть список</a></p>
-      </article>
-      <article class="way wide">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#b8322a" stroke-width="2.5" aria-hidden="true"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 13-18 24-18 24z"/></svg>
-        <div>
-          <h3>Принять ребёнка в семью</h3>
-          <p>Опека, приёмная семья или усыновление. Расскажем, с чего начать, и поможем пройти весь путь.</p>
-        </div>
-        <a href="#family" class="btn btn-ink">Как это устроено</a>
-      </article>
+      <div class="way"><h3>Стать наставником</h3><p>Встречи с подростком раз в неделю или две: прогулки, учёба, выбор профессии. Нужно быть старше 23 лет, пройти обучение и быть готовым к встречам минимум год.</p><a href="#volunteer">Оставить заявку</a></div>
+      <div class="way"><h3>Стать волонтёром</h3><p>Помощь с уроками, мастер-классы, праздники, поездки по городу. Нужна справка об отсутствии судимости, её можно заказать на Госуслугах.</p><a href="#volunteer">Оставить заявку</a></div>
+      <div class="way"><h3>Привезти вещи</h3><p>Новые или в очень хорошем состоянии, по списку нужд. Перед поездкой позвоните, чтобы мы успели проверить, что вещь ещё нужна.</p><a href="#needs">Смотреть список</a></div>
+      <div class="way"><h3>Принять ребёнка в семью</h3><p>Опека, приёмная семья или усыновление. Расскажем, какая форма вам подходит, и поможем на каждом шаге.</p><a href="#family">Как это устроено</a></div>
     </div>
   </div>
 </section>
-<div class="lace ice" aria-hidden="true"></div>
 
-<section class="sec" id="family">
+<section class="alt" id="family">
   <div class="wrap">
-    <h2>Путь ребёнка в семью</h2>
-    <p class="intro">Обычно он занимает от трёх месяцев до полугода. На каждом шаге с вами будет специалист нашего дома или органа опеки.</p>
-    <ol class="path-list">
-      <li><h3>Консультация</h3><p>Позвоните или приходите: ответим на вопросы и расскажем о формах устройства.</p></li>
-      <li><h3>Школа приёмных родителей</h3><p>Бесплатное обучение в Иркутске, около двух месяцев.</p></li>
-      <li><h3>Документы</h3><p>Справки и заключение органа опеки о возможности стать опекуном.</p></li>
-      <li><h3>Знакомство</h3><p>Встречи с ребёнком в доме, затем прогулки и гостевой режим.</p></li>
-      <li><h3>Ребёнок дома</h3><p>Сопровождаем семью и после того, как ребёнок переехал.</p></li>
+    <h2>Как принять ребёнка в семью</h2>
+    <p class="muted" style="max-width:60ch">Обычно путь занимает от трёх месяцев до полугода.</p>
+    <ol class="steps">
+      <li><div><h3>Консультация</h3><p>Позвоните или приходите. Ответим на вопросы и расскажем о формах устройства.</p></div></li>
+      <li><div><h3>Школа приёмных родителей</h3><p>Бесплатное обучение в Иркутске, около двух месяцев.</p></div></li>
+      <li><div><h3>Документы</h3><p>Справки и заключение органа опеки о возможности стать опекуном.</p></div></li>
+      <li><div><h3>Знакомство</h3><p>Встречи с ребёнком в доме, потом прогулки и гостевой режим.</p></div></li>
+      <li><div><h3>Ребёнок дома</h3><p>Мы продолжаем помогать семье и после переезда.</p></div></li>
     </ol>
-    <div class="path-note">
-      <p><b>Первый шаг — просто поговорить.</b> Это ни к чему вас не обязывает.</p>
-      <a href="tel:+73952000000" class="btn btn-ink">Позвонить: +7 (3952) 00-00-00</a>
-    </div>
+    <p class="callout">Первый разговор ни к чему не обязывает. Звоните: <a href="tel:+73952000000"><b>+7 (3952) 00-00-00</b></a>, по будням с 9:00 до 17:00.</p>
   </div>
 </section>
 
-<div class="lace" aria-hidden="true" style="transform:scaleY(-1)"></div>
-<section class="sec needs-sec" id="needs">
+<section id="needs">
   <div class="wrap">
-    <div class="needs-top">
-      <div>
-        <h2>Что нужно сейчас</h2>
-        <p class="intro">Список обновлён [дата]. Перед покупкой позвоните, пожалуйста: что-то могли уже привезти.</p>
-      </div>
-      <div class="filters" role="group" aria-label="Фильтр нужд">
-        <button type="button" data-f="all" aria-pressed="true">Все</button>
-        <button type="button" data-f="urgent" aria-pressed="false">Срочно</button>
-        <button type="button" data-f="study" aria-pressed="false">Учёба</button>
-        <button type="button" data-f="life" aria-pressed="false">Быт</button>
-        <button type="button" data-f="fun" aria-pressed="false">Досуг</button>
-      </div>
-    </div>
-    <div class="needs" id="needList">
-      <div class="need" data-c="urgent life"><span class="pill urgent">Срочно</span><div><h3>Зимняя обувь для подростков</h3><p>Размеры 36–42, мембрана или натуральная кожа</p></div><div class="meter">Собрано 6 из 20 пар<i style="--p:30%"></i></div></div>
-      <div class="need" data-c="urgent life"><span class="pill urgent">Срочно</span><div><h3>Тёплые куртки</h3><p>Рост 140–170, к морозам до −35</p></div><div class="meter">Собрано 4 из 12<i style="--p:33%"></i></div></div>
-      <div class="need" data-c="study"><span class="pill">Учёба</span><div><h3>Канцелярия ко второму полугодию</h3><p>Тетради 48 л., ручки, краски, альбомы</p></div><div class="meter">Собрано на 55%<i style="--p:55%"></i></div></div>
-      <div class="need" data-c="study"><span class="pill">Учёба</span><div><h3>Ноутбук для учёбы</h3><p>Для выпускников, которые готовятся к ЕГЭ</p></div><div class="meter">Собрано 1 из 3<i style="--p:33%"></i></div></div>
-      <div class="need" data-c="fun"><span class="pill">Досуг</span><div><h3>Коньки и клюшки</h3><p>Размеры 33–43, для зимнего катка во дворе</p></div><div class="meter">Собрано на 20%<i style="--p:20%"></i></div></div>
-      <div class="need" data-c="life"><span class="pill">Быт</span><div><h3>Средства гигиены</h3><p>Шампуни, зубные пасты и щётки, полотенца</p></div><div class="meter">Собрано на 65%<i style="--p:65%"></i></div></div>
-      <div class="need done" data-c="fun"><span class="pill ok">Собрано</span><div><h3>Новогодние подарки</h3><p>Спасибо всем, кто откликнулся!</p></div><div class="meter">Собрано полностью<i style="--p:100%"></i></div></div>
-    </div>
-    <div class="needs-cta">
-      <a href="tel:+73952000000" class="btn btn-wood">Договориться о передаче</a>
-      <span>Принимаем по будням с 9:00 до 17:00</span>
-    </div>
+    <h2>Что нужно сейчас</h2>
+    <p class="muted">Список обновлён [дата]. Перед покупкой позвоните: что-то могли уже привезти.</p>
+    <table class="needs">
+      <thead><tr><th>Что</th><th>Подробности</th><th>Осталось</th></tr></thead>
+      <tbody>
+        <tr><td><span class="urgent">Срочно:</span> зимняя обувь</td><td>Для подростков, размеры 36–42</td><td>14 пар</td></tr>
+        <tr><td><span class="urgent">Срочно:</span> тёплые куртки</td><td>Рост 140–170</td><td>8 шт.</td></tr>
+        <tr><td>Канцелярия</td><td>Тетради 48 листов, ручки, краски, альбомы</td><td>—</td></tr>
+        <tr><td>Ноутбуки</td><td>Для выпускников, которые готовятся к ЕГЭ</td><td>2 шт.</td></tr>
+        <tr><td>Коньки</td><td>Размеры 33–43</td><td>6 пар</td></tr>
+        <tr><td>Средства гигиены</td><td>Шампуни, зубные пасты и щётки, полотенца</td><td>—</td></tr>
+        <tr class="closed"><td>Новогодние подарки</td><td>Собрали, спасибо!</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:24px">Вещи принимаем по будням с 9:00 до 17:00. Договориться о передаче: <a href="tel:+73952000000">+7 (3952) 00-00-00</a>.</p>
   </div>
 </section>
-<div class="lace" aria-hidden="true"></div>
 
-<section class="sec" id="news">
+<section class="alt" id="news">
   <div class="wrap">
-    <h2>Новости дома</h2>
-    <div class="news-grid">
-      <article class="post main">
-        <div class="art"><svg viewBox="0 0 640 360" aria-hidden="true"><rect width="640" height="360" fill="#13324a"/><path d="M0 250 Q160 210 320 240 T640 230 V360 H0Z" fill="#e7f1f5"/><path d="M320 60 L380 230 H260Z" fill="#2f6a8f"/><path d="M320 60 L345 130 L295 130Z" fill="#e7f1f5"/><circle cx="292" cy="160" r="9" fill="#f6c56b"/><circle cx="340" cy="190" r="9" fill="#b8322a"/><circle cx="310" cy="210" r="9" fill="#f6c56b"/><circle cx="355" cy="150" r="7" fill="#c8873a"/><rect x="306" y="230" width="28" height="22" fill="#9c6224"/><g fill="#fff" opacity=".8"><circle cx="80" cy="70" r="3"/><circle cx="180" cy="40" r="2"/><circle cx="520" cy="60" r="3"/><circle cx="460" cy="120" r="2"/><circle cx="580" cy="150" r="2.5"/><circle cx="120" cy="150" r="2"/></g></svg></div>
-        <div class="txt"><time>[дата]</time><h3>Готовим новогодний спектакль</h3><p>Ребята сами написали сценарий про путешествие по Байкалу. Ищем волонтёров, которые помогут сшить костюмы и сделать декорации.</p></div>
+    <h2>Новости</h2>
+    <div class="news">
+      <article class="news-main">
+        <img src="img/chtenie.jpg" alt="Трое детей читают книгу за столом" loading="lazy" width="730" height="365">
+        <time>[дата]</time>
+        <h3>Готовим новогодний спектакль</h3>
+        <p>Ребята сами написали сценарий. Ищем волонтёров, которые помогут сшить костюмы и сделать декорации.</p>
       </article>
-      <div class="side">
-        <article class="post">
-          <div class="art"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="200" fill="#c8873a"/><circle cx="100" cy="90" r="44" fill="#f6c56b"/><path d="M78 132 h44 l-8 40 h-28z" fill="#9c6224"/><path d="M100 70 l7 14 15 2 -11 10 3 15 -14 -7 -14 7 3 -15 -11 -10 15 -2z" fill="#fff"/></svg></div>
-          <div class="txt"><time>[дата]</time><h3>Кубок города по мини-футболу</h3><p>Наша команда взяла второе место среди школ Иркутска.</p></div>
-        </article>
-        <article class="post">
-          <div class="art"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="200" fill="#2f6a8f"/><path d="M0 120 Q50 100 100 115 T200 110 V200 H0Z" fill="#13324a"/><path d="M20 120 L60 60 L100 120Z" fill="#e7f1f5" opacity=".9"/><path d="M90 118 L130 70 L170 118Z" fill="#e7f1f5" opacity=".7"/><circle cx="160" cy="40" r="14" fill="#f6c56b"/></svg></div>
-          <div class="txt"><time>[дата]</time><h3>Лето на Байкале</h3><p>Неделя в лагере в Листвянке, нерпинарий и поход по КБЖД.</p></div>
-        </article>
+      <div class="news-list">
+        <article><time>[дата]</time><h3>Второе место в городском турнире по мини-футболу</h3><p>Команда дома играла против школьных команд Иркутска.</p></article>
+        <article><time>[дата]</time><h3>Лето на Байкале</h3><p>Неделя в лагере в Листвянке, нерпинарий и поход по Кругобайкальской железной дороге.</p></article>
+        <article><time>[дата]</time><h3>Новый кружок робототехники</h3><p>Занятия ведут студенты ИРНИТУ, по субботам.</p></article>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="volunteer" style="padding-top:20px">
-  <div class="wrap vol-grid">
+<section id="volunteer">
+  <div class="wrap vol">
     <div>
       <h2>Заявка волонтёра или наставника</h2>
-      <p class="intro">Координатор позвонит в течение недели, расскажет о правилах и пригласит на встречу.</p>
-      <div class="rules">
-        <div><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="14" cy="14" r="11"/><path d="M9 14l3.5 3.5L19 11"/></svg><p><b>Справка об отсутствии судимости.</b> Её можно бесплатно заказать на Госуслугах, приходит за 2–4 недели.</p></div>
-        <div><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="14" cy="14" r="11"/><path d="M14 8v6l4 3"/></svg><p><b>Регулярность важнее частоты.</b> Лучше раз в месяц, но постоянно, чем часто и недолго.</p></div>
-        <div><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="12" width="18" height="12" rx="2"/><path d="M9 12V8a5 5 0 0 1 10 0v4"/></svg><p><b>Мы бережём личную жизнь детей.</b> Поэтому на сайте нет их фото и имён, а снимать ребят можно только с разрешения администрации.</p></div>
-      </div>
+      <p class="muted">Координатор позвонит в течение недели и пригласит на встречу.</p>
+      <ul>
+        <li>Волонтёром можно стать с 18 лет, наставником — с 23.</li>
+        <li>Понадобится справка об отсутствии судимости.</li>
+        <li>Фотографировать детей можно только с разрешения администрации.</li>
+      </ul>
     </div>
-    <form class="form" id="vform" novalidate>
-      <label>Имя и фамилия<input name="name" autocomplete="name" required></label>
-      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
-      <div>
-        <span id="dirLabel" style="font-weight:600;font-size:.95rem;color:var(--ink)">Чем хотите заниматься</span>
-        <div class="chips" role="group" aria-labelledby="dirLabel">
-          <label><input type="checkbox" name="dir" value="Наставничество"><span>Наставничество</span></label>
-          <label><input type="checkbox" name="dir" value="Помощь с уроками"><span>Помощь с уроками</span></label>
-          <label><input type="checkbox" name="dir" value="Мастер-классы"><span>Мастер-классы</span></label>
-          <label><input type="checkbox" name="dir" value="Праздники"><span>Праздники</span></label>
-          <label><input type="checkbox" name="dir" value="Поездки и экскурсии"><span>Поездки и экскурсии</span></label>
-          <label><input type="checkbox" name="dir" value="Автопомощь"><span>Есть машина</span></label>
-        </div>
-      </div>
-      <label>Пара слов о себе<textarea name="about" rows="3" placeholder="Например: преподаю английский, свободен по субботам"></textarea></label>
-      <label class="agree"><input type="checkbox" name="agree" required> Согласен(на) на обработку персональных данных по 152-ФЗ</label>
-      <button class="btn btn-wood" type="submit">Отправить заявку</button>
-      <p class="sent" id="sent" role="status"></p>
+    <form id="vform" novalidate>
+      <label>Имя и фамилия<input name="name" autocomplete="name"></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>Чем хотите помочь
+        <select name="type">
+          <option>Наставничество</option>
+          <option>Помощь с уроками</option>
+          <option>Мастер-классы и кружки</option>
+          <option>Праздники и поездки</option>
+          <option>Другое</option>
+        </select>
+      </label>
+      <label>Комментарий<textarea name="about" rows="3"></textarea></label>
+      <label class="agree"><input type="checkbox" name="agree"> Согласен(на) на обработку персональных данных</label>
+      <div><button class="btn btn-main" type="submit">Отправить заявку</button></div>
+      <p id="sent" role="status"></p>
     </form>
   </div>
 </section>
 
-<section class="sec faq">
-  <div class="wrap faq-grid">
+<section class="alt">
+  <div class="wrap">
     <h2>Частые вопросы</h2>
-    <div>
-      <details><summary>Можно просто приехать и поиграть с детьми?</summary><p>Без предварительной договорённости — нет. Так мы защищаем ребят: все гости проходят встречу с координатором. Позвоните, и мы подберём удобный формат.</p></details>
-      <details><summary>Можно привезти подарки на Новый год?</summary><p>Да, но сначала свяжитесь с нами: мы скажем, что нужно, и проследим, чтобы подарки получили все дети поровну.</p></details>
-      <details><summary>Принимаете ли вы деньги?</summary><p>[Укажите порядок: например, только безналичный перевод на счёт учреждения или благотворительного фонда-партнёра с отчётом. Наличные сотрудники не принимают.]</p></details>
-      <details><summary>Можно ли взять ребёнка в гости на выходные?</summary><p>Да, это называется гостевой режим. Нужно пройти проверку и получить разрешение органа опеки. Позвоните, мы расскажем подробнее.</p></details>
-      <details><summary>Я студент. Могу стать волонтёром?</summary><p>Да, с 18 лет. Студентов иркутских вузов особенно ждём для помощи с уроками и подготовкой к экзаменам.</p></details>
-    </div>
+    <details><summary>Можно приехать и поиграть с детьми?</summary><p>Только по предварительной договорённости. Все гости сначала встречаются с координатором — так мы защищаем ребят.</p></details>
+    <details><summary>Можно привезти подарки на Новый год?</summary><p>Да, но сначала позвоните. Мы скажем, что нужно, и проследим, чтобы подарки получили все.</p></details>
+    <details><summary>Вы принимаете деньги?</summary><p>[Укажите порядок: например, только безналичный перевод на счёт учреждения или фонда-партнёра. Наличные сотрудники не принимают.]</p></details>
+    <details><summary>Можно взять ребёнка в гости на выходные?</summary><p>Да, это гостевой режим. Нужно пройти проверку и получить разрешение органа опеки.</p></details>
   </div>
 </section>
 
-<section class="sec" id="contacts">
+<section id="contacts">
   <div class="wrap">
     <h2>Контакты</h2>
-    <div class="contact-grid">
-      <div class="clist">
-        <div><span>Адрес</span><b>г. Иркутск, ул. [Улица], д. [00]</b></div>
-        <div><span>Телефон</span><a href="tel:+73952000000">+7 (3952) 00-00-00</a></div>
-        <div><span>Почта</span><a href="mailto:info@example.ru">info@example.ru</a></div>
-        <div><span>Приём посетителей</span><b>Пн–Пт, 9:00–17:00, по записи</b></div>
-        <div><span>Соцсети</span>
-          <div class="social">
-            <a href="#" aria-label="ВКонтакте"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 18c-6 0-9.5-4.1-9.6-11h3c.1 5 2.3 7.2 4.1 7.6V7h2.8v4.3c1.8-.2 3.6-2.2 4.2-4.3h2.8a8.3 8.3 0 0 1-3.8 5.4A8.6 8.6 0 0 1 22.8 18h-3.1c-.7-2.1-2.4-3.8-4.6-4V18z"/></svg></a>
-            <a href="#" aria-label="Telegram"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.3 2.9 11.4c-1.3.5-1.3 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.3-.5-1.8-1-1.3zM8.6 14.1l9.2-5.8c.4-.3.8-.1.5.2l-7.9 7.1-.3 3.3z"/></svg></a>
-          </div>
-        </div>
-      </div>
+    <div class="contacts">
+      <dl>
+        <div><dt>Адрес</dt><dd>г. Иркутск, ул. [Улица], д. [00]</dd></div>
+        <div><dt>Телефон</dt><dd><a href="tel:+73952000000">+7 (3952) 00-00-00</a></dd></div>
+        <div><dt>Почта</dt><dd><a href="mailto:info@example.ru">info@example.ru</a></dd></div>
+        <div><dt>Часы работы</dt><dd>Пн–Пт, 9:00–17:00, посещение по записи</dd></div>
+        <div><dt>Соцсети</dt><dd><a href="#">ВКонтакте</a>, <a href="#">Telegram</a></dd></div>
+      </dl>
       <div class="map">
         <!-- Замените src: Яндекс.Карты → «Поделиться» → «Виджет с картой» -->
-        <iframe src="https://yandex.ru/map-widget/v1/?ll=104.280606%2C52.289588&z=12" loading="lazy" title="Детский дом на карте Иркутска"></iframe>
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=104.280606%2C52.289588&z=12" loading="lazy" title="Карта"></iframe>
       </div>
     </div>
   </div>
 </section>
 </main>
 
-<div class="lace" aria-hidden="true" style="transform:scaleY(-1)"></div>
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <div>© <span id="y"></span> [Полное наименование учреждения], г. Иркутск</div>
-      <div><a href="#">Документы и отчёты</a> &nbsp; <a href="#">Политика конфиденциальности</a></div>
-    </div>
-    <p class="legal">ИНН [0000000000], ОГРН [0000000000000]. Учредитель — Министерство социального развития, опеки и попечительства Иркутской области.</p>
+    <span>© <span id="y"></span> [Полное наименование учреждения]. ИНН [0000000000], ОГРН [0000000000000]</span>
+    <span><a href="#">Документы и отчёты</a> · <a href="#">Политика конфиденциальности</a></span>
   </div>
 </footer>
 
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
-
-// шапка становится плотной при прокрутке
-const top_ = document.getElementById('top');
-const onScroll = () => top_.classList.toggle('fixed', scrollY > 60);
-addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-// мобильное меню
 const burger = document.getElementById('burger'), menu = document.getElementById('menu');
-burger.addEventListener('click', () => {
-  const open = menu.classList.toggle('open');
-  burger.setAttribute('aria-expanded', open);
-});
-menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+burger.onclick = () => burger.setAttribute('aria-expanded', menu.classList.toggle('open'));
+menu.onclick = e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } };
 
-// фильтр нужд
-document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  const f = b.dataset.f;
-  document.querySelectorAll('.need').forEach(n => n.hidden = f !== 'all' && !n.dataset.c.split(' ').includes(f));
-}));
-
-// заявка: открывает письмо на почту детского дома
 const EMAIL = 'info@example.ru';
-document.getElementById('vform').addEventListener('submit', e => {
+document.getElementById('vform').onsubmit = e => {
   e.preventDefault();
-  const form = e.target, out = document.getElementById('sent');
-  const f = new FormData(form);
-  if (!f.get('name') || !f.get('phone')) { out.textContent = 'Укажите имя и телефон, чтобы координатор мог с вами связаться.'; out.style.background='#fbe3e1'; out.style.color='#8a2620'; out.classList.add('show'); return; }
-  if (!f.get('agree')) { out.textContent = 'Отметьте согласие на обработку данных.'; out.style.background='#fbe3e1'; out.style.color='#8a2620'; out.classList.add('show'); return; }
-  const body = `Имя: ${f.get('name')}\nТелефон: ${f.get('phone')}\nНаправления: ${f.getAll('dir').join(', ') || '—'}\nО себе: ${f.get('about') || '—'}`;
-  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Заявка волонтёра с сайта')}&body=${encodeURIComponent(body)}`;
-  out.textContent = 'Заявка готова: отправьте письмо из открывшейся почты. Координатор позвонит в течение недели.';
-  out.style.background=''; out.style.color=''; out.classList.add('show');
-});
+  const f = new FormData(e.target), out = document.getElementById('sent');
+  out.className = 'err';
+  if (!f.get('name') || !f.get('phone')) return out.textContent = 'Укажите имя и телефон.';
+  if (!f.get('agree')) return out.textContent = 'Отметьте согласие на обработку данных.';
+  const body = `Имя: ${f.get('name')}\nТелефон: ${f.get('phone')}\nНаправление: ${f.get('type')}\nКомментарий: ${f.get('about') || '—'}`;
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Заявка с сайта')}&body=${encodeURIComponent(body)}`;
+  out.className = ''; out.textContent = 'Откроется почта с готовым письмом — отправьте его, и координатор вам позвонит.';
+};
 </script>
 </body>
 </html>

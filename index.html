@@ -45,10 +45,11 @@ section{padding:88px 0}
 /* шапка */
 header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
 .nav{display:flex;align-items:center;gap:32px;height:72px}
-.brand{text-decoration:none;color:var(--text);line-height:1.2;margin-right:auto}
+.brand{text-decoration:none;color:var(--text);line-height:1.2;margin-right:auto;white-space:nowrap}
 .brand b{display:block;font:700 1.15rem var(--serif)}
 .brand > span{font-size:.85rem;color:var(--muted)}
-.menu{display:flex;gap:26px;list-style:none}
+.menu{display:flex;gap:22px;list-style:none;white-space:nowrap}
+section{scroll-margin-top:72px}
 .menu a{color:var(--text);text-decoration:none;font-weight:500}
 .menu a:hover{color:var(--blue)}
 .phone{font-weight:600;text-decoration:none;color:var(--text);white-space:nowrap}
@@ -81,6 +82,16 @@ header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0
 .steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
 .steps li::before{content:counter(s);font:700 1.5rem/1.2 var(--serif);color:var(--blue)}
 .steps p{color:var(--muted)}
+.donate{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;margin-top:32px;align-items:start}
+.reqs{display:block}
+.req{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid #d6dde1}
+.req dt{color:var(--muted);font-size:.93rem;padding-top:2px}
+.req dd{display:flex;gap:12px;align-items:baseline;justify-content:space-between;font-size:1rem;font-weight:500;word-break:break-word}
+.copy{flex:none;background:none;border:0;color:var(--blue);font:500 .85rem var(--sans);cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.qr-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}
+.qr{margin:14px 0;min-height:120px;display:grid;place-items:center;text-align:center}
+.qr svg{width:220px;height:220px}
+.small{font-size:.9rem;margin-top:10px}
 .callout{margin-top:36px;padding:22px 24px;border-left:4px solid var(--blue);background:var(--bg-alt);max-width:760px}
 
 /* нужды */
@@ -136,7 +147,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .admin-btn:hover,.admin-btn:focus-visible{opacity:1;color:var(--muted)}
 dialog{margin:auto;border:0;border-radius:10px;padding:0;width:min(640px,94vw);max-height:90vh;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(20,30,40,.5)}
-#adminForm{padding:28px;gap:14px}
+#adminForm,.lock{padding:28px;gap:14px;display:grid}
+#adminForm[hidden],.lock[hidden]{display:none}
+#lockStatus{color:var(--red)}
 .adm-head{display:flex;justify-content:space-between;align-items:center}
 .adm-head h2{margin:0;font-size:1.5rem}
 .adm-x{background:none;border:0;font-size:1.2rem;cursor:pointer;color:var(--muted);padding:6px}
@@ -149,19 +162,21 @@ dialog::backdrop{background:rgba(20,30,40,.5)}
 #admStatus.ok{color:#2c6b40}
 @media (max-width:600px){#admFields{grid-template-columns:1fr}}
 
-@media (max-width:960px){
+@media (max-width:1180px){.phone{display:none}}
+@media (max-width:1040px){
   .menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px 24px 16px;border-bottom:1px solid var(--line)}
   .menu.open{display:flex}
   .menu a{display:block;padding:10px 0}
   .burger{display:block}
   .phone{display:none}
-  .hero-grid,.about,.vol,.contacts,.news{grid-template-columns:1fr;gap:36px}
+  .hero-grid,.about,.vol,.contacts,.news,.donate{grid-template-columns:1fr;gap:36px}
   .hero-grid figure{order:-1}
   .about img{aspect-ratio:3/2}
   .ways{grid-template-columns:1fr}
 }
 @media (max-width:600px){
   section{padding:60px 0}
+  .req{grid-template-columns:1fr;gap:2px}
   .hero{padding:24px 0 60px}
   .needs thead{display:none}
   .needs tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -181,6 +196,7 @@ dialog::backdrop{background:rgba(20,30,40,.5)}
       <li><a href="#help">Как помочь</a></li>
       <li><a href="#family">Принять в семью</a></li>
       <li><a href="#needs">Нужды</a></li>
+      <li><a href="#donate">Пожертвовать</a></li>
       <li><a href="#contacts">Контакты</a></li>
     </ul>
     <a class="phone" data-k="phone" data-tel href="tel:+73952000000">+7 (3952) 00-00-00</a>
@@ -266,7 +282,36 @@ dialog::backdrop{background:rgba(20,30,40,.5)}
   </div>
 </section>
 
-<section class="alt" id="news">
+<section class="alt" id="donate">
+  <div class="wrap">
+    <h2>Пожертвовать деньги</h2>
+    <p class="muted" style="max-width:62ch">Мы принимаем пожертвования только безналичным переводом на счёт учреждения. Наличные сотрудники не берут. Каждый рубль идёт на нужды ребят, отчёты публикуем раз в квартал.</p>
+    <div class="donate">
+      <div>
+        <h3>Реквизиты для перевода</h3>
+        <dl class="reqs">
+          <div class="req"><dt>Получатель</dt><dd><span data-k="donRecipient">[Полное наименование получателя]</span><button type="button" class="copy" data-copy="donRecipient">Скопировать</button></dd></div>
+          <div class="req"><dt>ИНН</dt><dd><span data-k="donInn">[0000000000]</span><button type="button" class="copy" data-copy="donInn">Скопировать</button></dd></div>
+          <div class="req"><dt>КПП</dt><dd><span data-k="donKpp">[000000000]</span><button type="button" class="copy" data-copy="donKpp">Скопировать</button></dd></div>
+          <div class="req"><dt>Расчётный счёт</dt><dd><span data-k="donAccount">[00000000000000000000]</span><button type="button" class="copy" data-copy="donAccount">Скопировать</button></dd></div>
+          <div class="req"><dt>Банк</dt><dd><span data-k="donBank">[Наименование банка]</span><button type="button" class="copy" data-copy="donBank">Скопировать</button></dd></div>
+          <div class="req"><dt>БИК</dt><dd><span data-k="donBik">[000000000]</span><button type="button" class="copy" data-copy="donBik">Скопировать</button></dd></div>
+          <div class="req"><dt>Корр. счёт</dt><dd><span data-k="donCorr">[00000000000000000000]</span><button type="button" class="copy" data-copy="donCorr">Скопировать</button></dd></div>
+          <div class="req"><dt>Назначение платежа</dt><dd><span data-k="donPurpose">Добровольное пожертвование на уставную деятельность</span><button type="button" class="copy" data-copy="donPurpose">Скопировать</button></dd></div>
+        </dl>
+      </div>
+      <aside class="qr-box">
+        <h3>Оплата по QR-коду</h3>
+        <div id="qr" class="qr" aria-live="polite"><p class="muted">QR-код появится, когда администратор заполнит реквизиты.</p></div>
+        <p class="muted small">Откройте приложение банка, выберите «Оплата по QR» и наведите камеру. Реквизиты подставятся сами, останется ввести сумму.</p>
+        <p class="small"><a data-href="donReport" href="#">Отчёты о расходовании пожертвований</a></p>
+      </aside>
+    </div>
+    <p class="callout">Хотите помочь как организация, оформить договор пожертвования или получить подтверждение для налогового вычета? Звоните: <a data-k="phone" data-tel href="tel:+73952000000">+7 (3952) 00-00-00</a>.</p>
+  </div>
+</section>
+
+<section id="news">
   <div class="wrap">
     <h2>Новости</h2>
     <div class="news">
@@ -285,7 +330,7 @@ dialog::backdrop{background:rgba(20,30,40,.5)}
   </div>
 </section>
 
-<section id="volunteer">
+<section class="alt" id="volunteer">
   <div class="wrap vol">
     <div>
       <h2>Заявка волонтёра или наставника</h2>
@@ -316,17 +361,17 @@ dialog::backdrop{background:rgba(20,30,40,.5)}
   </div>
 </section>
 
-<section class="alt">
+<section>
   <div class="wrap">
     <h2>Частые вопросы</h2>
     <details><summary>Можно приехать и поиграть с детьми?</summary><p>Только по предварительной договорённости. Все гости сначала встречаются с координатором — так мы защищаем ребят.</p></details>
     <details><summary>Можно привезти подарки на Новый год?</summary><p>Да, но сначала позвоните. Мы скажем, что нужно, и проследим, чтобы подарки получили все.</p></details>
-    <details><summary>Вы принимаете деньги?</summary><p><span data-k="money">[Укажите порядок: например, только безналичный перевод на счёт учреждения или фонда-партнёра. Наличные сотрудники не принимают.]</span></p></details>
+    <details><summary>Вы принимаете деньги?</summary><p><span data-k="money">Только безналичным переводом на счёт учреждения, наличные сотрудники не принимают.</span> Реквизиты и QR-код — в разделе <a href="#donate">«Пожертвовать деньги»</a>.</p></details>
     <details><summary>Можно взять ребёнка в гости на выходные?</summary><p>Да, это гостевой режим. Нужно пройти проверку и получить разрешение органа опеки.</p></details>
   </div>
 </section>
 
-<section id="contacts">
+<section class="alt" id="contacts">
   <div class="wrap">
     <h2>Контакты</h2>
     <div class="contacts">
@@ -355,10 +400,16 @@ dialog::backdrop{background:rgba(20,30,40,.5)}
 </footer>
 
 <dialog id="admin" aria-labelledby="adminTitle">
-  <form method="dialog" id="adminForm">
+  <form id="admLock" class="lock">
+    <div class="adm-head"><h2>Вход для администратора</h2><button type="button" class="adm-x" data-close aria-label="Закрыть">✕</button></div>
+    <label>Пароль<input type="password" id="admPass" inputmode="numeric" autocomplete="current-password"></label>
+    <div class="adm-actions"><button class="btn btn-main" type="submit">Войти</button></div>
+    <p id="lockStatus" role="status" class="err"></p>
+  </form>
+  <form method="dialog" id="adminForm" hidden>
     <div class="adm-head">
       <h2 id="adminTitle">Данные сайта</h2>
-      <button type="button" class="adm-x" id="adminClose" aria-label="Закрыть">✕</button>
+      <button type="button" class="adm-x" data-close aria-label="Закрыть">✕</button>
     </div>
     <p class="muted adm-note">Изменения сохраняются в репозиторий на GitHub и появляются на сайте примерно через минуту.</p>
     <div id="admFields"></div>
@@ -372,6 +423,7 @@ dialog::backdrop{background:rgba(20,30,40,.5)}
   </form>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
 const burger = document.getElementById('burger'), menu = document.getElementById('menu');
@@ -403,6 +455,15 @@ const FIELDS = [
   ['date3', 'Дата новости «Байкал»'],
   ['date4', 'Дата новости «Робототехника»'],
   ['money', 'Ответ: «Вы принимаете деньги?»', '', 'full', 'textarea'],
+  ['donRecipient', 'Пожертвования: получатель', 'Как в банковских реквизитах', 'full'],
+  ['donInn', 'Пожертвования: ИНН'],
+  ['donKpp', 'Пожертвования: КПП'],
+  ['donAccount', 'Расчётный счёт', '20 цифр'],
+  ['donCorr', 'Корр. счёт', '20 цифр'],
+  ['donBank', 'Банк', '', 'full'],
+  ['donBik', 'БИК', '9 цифр'],
+  ['donReport', 'Ссылка на отчёты', 'https://…'],
+  ['donPurpose', 'Назначение платежа', '', 'full'],
 ];
 let DATA = {};
 const defaults = {};
@@ -418,8 +479,32 @@ function applyData(d) {
   document.querySelectorAll('[data-href]').forEach(el => { const v = (d[el.dataset.href] || '').trim(); if (v) el.href = v; });
   const map = (d.map || '').trim(), fr = document.querySelector('[data-src="map"]');
   if (map && /^https:\/\/yandex\.ru\/map-widget\//.test(map) && fr.src !== map) fr.src = map;
+  renderQR(d);
   if (d.name) document.title = `Иркутский детский дом «${d.name}»`;
 }
+
+/* QR для оплаты по ГОСТ Р 56042-2014 — читают приложения всех российских банков */
+function renderQR(d) {
+  const box = document.getElementById('qr'), v = k => (d[k] || '').trim();
+  const ok = v('donRecipient') && /^\d{20}$/.test(v('donAccount')) && /^\d{9}$/.test(v('donBik')) && v('donBank') && /^\d{20}$/.test(v('donCorr'));
+  if (!ok || typeof qrcode !== 'function') return;
+  const clean = t => t.replace(/\|/g, ' ');
+  let str = `ST00012|Name=${clean(v('donRecipient'))}|PersonalAcc=${v('donAccount')}|BankName=${clean(v('donBank'))}|BIC=${v('donBik')}|CorrespAcc=${v('donCorr')}`;
+  if (v('donInn')) str += `|PayeeINN=${v('donInn')}`;
+  if (v('donKpp')) str += `|KPP=${v('donKpp')}`;
+  str += `|Purpose=${clean(v('donPurpose') || defaults.donPurpose)}`;
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+  const q = qrcode(0, 'M'); q.addData(str, 'Byte'); q.make();
+  box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  box.querySelector('svg').setAttribute('aria-label', 'QR-код для оплаты пожертвования');
+}
+
+document.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
+  const t = document.querySelector(`[data-k="${b.dataset.copy}"]`).textContent.trim();
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Скопировано'; }
+  catch { b.textContent = 'Не удалось'; }
+  setTimeout(() => b.textContent = 'Скопировать', 1800);
+});
 
 fetch('data.json?t=' + Date.now()).then(r => r.ok ? r.json() : {}).then(d => { DATA = d; applyData(d); }).catch(() => {});
 
@@ -427,7 +512,29 @@ const dlg = document.getElementById('admin'), box = document.getElementById('adm
       tokenIn = document.getElementById('admToken'), st = document.getElementById('admStatus');
 const status = (t, cls = '') => { st.textContent = t; st.className = cls; };
 
-function openAdmin() {
+const PASS_HASH = 'a3548d64df7d2c4eeeb1c0480aa87b0b306b3e0b0f8faa8c8aef71140761a759';
+const lockForm = document.getElementById('admLock'), adminForm = document.getElementById('adminForm');
+async function sha256(t) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+const unlocked = () => { try { return sessionStorage.getItem('irkdetdom_ok') === '1'; } catch { return false; } };
+function showLock() {
+  lockForm.hidden = false; adminForm.hidden = true;
+  document.getElementById('admPass').value = ''; document.getElementById('lockStatus').textContent = '';
+  dlg.showModal(); document.getElementById('admPass').focus();
+}
+lockForm.onsubmit = async e => {
+  e.preventDefault();
+  if (await sha256(document.getElementById('admPass').value.trim()) === PASS_HASH) {
+    try { sessionStorage.setItem('irkdetdom_ok', '1'); } catch {}
+    dlg.close(); openAdmin(true);
+  } else document.getElementById('lockStatus').textContent = 'Неверный пароль.';
+};
+
+function openAdmin(passed) {
+  if (!passed && !unlocked()) return showLock();
+  lockForm.hidden = true; adminForm.hidden = false;
   box.innerHTML = '';
   FIELDS.forEach(([k, label, hint = '', full, type]) => {
     const l = document.createElement('label');
@@ -445,8 +552,8 @@ function openAdmin() {
   status('');
   dlg.showModal();
 }
-document.getElementById('adminBtn').onclick = openAdmin;
-document.getElementById('adminClose').onclick = () => dlg.close();
+document.getElementById('adminBtn').onclick = () => openAdmin();
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => dlg.close());
 if (location.hash === '#admin') openAdmin();
 
 document.getElementById('admForget').onclick = () => {
